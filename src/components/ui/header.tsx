@@ -16,7 +16,6 @@ export default function HeaderBar(){
       </div>
 
       <div className="flex items-center gap-6">
-        {/* Ícones de Notificação */}
         <div className="flex items-center gap-4">
           <NextLink
             href="/system/mail"
@@ -35,7 +34,6 @@ export default function HeaderBar(){
           </NextLink>
         </div>
         
-        {/* Menu de Usuário com Dropdown */}
         <div className="relative group h-16 flex items-center">
           <div className="flex items-center gap-3 pl-6 border-l border-halli-border cursor-pointer h-full transition-all group-hover:bg-white/5 px-4">
             <div className="relative">
@@ -50,12 +48,13 @@ export default function HeaderBar(){
               <p className="text-xs font-bold text-gray-300 group-hover:text-white transition-colors">
                 {currentUser.username}
               </p>
-              <p className="text-[10px] text-gray-500 font-medium">Administrador</p>
+              <p className="text-[10px] text-gray-500 font-medium">
+                {currentUser.role}
+              </p>
             </div>
             <ChevronDown size={14} className="text-text-muted group-hover:rotate-180 transition-transform duration-300" />
           </div>
 
-          {/* LISTA DE OPÇÕES (DROPDOWN) */}
           <div className="absolute top-[calc(100%-4px)] right-0 w-48 bg-panel border border-halli-border rounded-xl shadow-2xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-2 group-hover:translate-y-0">
             <div className="px-4 py-2 border-b border-halli-border mb-1">
               <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Minha Conta</p>

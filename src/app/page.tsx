@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Lock, User, Loader2, AlertCircle, Eye, EyeOff } from 'lucide-react';
+import Link from 'next/link';
+import { Lock, User, Loader2, AlertCircle, Eye, EyeOff, ArrowRight } from 'lucide-react';
 
 export default function Login() {
   const router = useRouter();
@@ -17,124 +18,116 @@ export default function Login() {
     setError('');
     setIsLoading(true);
 
-    // Simulação de delay para feedback visual
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    await new Promise(resolve => setTimeout(resolve, 1200));
 
-    const validUsers = ['admin'];
-    if (!validUsers.includes(username.toLowerCase())) {
-      setError('Usuário não cadastrado.');
+    if (username.toLowerCase() === 'admin' && password === '0000') {
+      router.push('/system');
+    } else {
+      setError('Credenciais inválidas. Tente admin / 0000');
       setIsLoading(false);
-      return;
     }
-
-    if (password !== '0000') {
-      setError('Senha incorreta.');
-      setIsLoading(false);
-      return;
-    }
-
-    router.push('/system');
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4 md:p-20 font-sans">
-      <div className="w-full max-w-6xl grid md:grid-cols-2 gap-12 items-center">
-        
-        {/* Lado Esquerdo: Boas-vindas */}
-        <div className="text-white space-y-6">
-          <h1 className="text-6xl md:text-8xl font-bold tracking-tight">
-            Bem vindo!
-          </h1>
-          <p className="text-text-muted text-lg max-w-md leading-relaxed">
-            Acesse o painel administrativo do seu HealthHubApp para gerenciar seus clientes e consultas.
-          </p>
-          <button 
-            onClick={() => router.push('/register')}
-            className="bg-brand-blue hover:opacity-90 text-white px-10 py-3 rounded-full font-bold transition-all shadow-lg active:scale-95"
+    <div className="min-h-screen bg-background flex items-center justify-center p-4 md:p-6 font-sans">
+      <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center">
+        <div className="hidden md:block space-y-8 animate-in slide-in-from-left duration-700">
+          <div className="space-y-4">
+            <span className="text-brand-blue font-bold tracking-widest uppercase text-sm">Nexu CRM</span>
+            <h1 className="text-7xl font-black text-white leading-tight">
+              Gerencie com <br/>
+              <span className="text-brand-blue">Precisão.</span>
+            </h1>
+            <p className="text-text-muted text-xl max-w-md leading-relaxed">
+              O painel de CRM mais moderno para monitorar seus leads e acompanhar sua equipe em tempo real.
+            </p>
+          </div>
+          
+          <Link 
+            href="/auth/register"
+            className="group inline-flex items-center gap-3 text-white font-semibold hover:text-brand-blue transition-colors"
           >
-            Registrar
-          </button>
+            Não tem uma conta? <span className="underline decoration-brand-blue/30">Registre-se agora</span>
+            <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+          </Link>
         </div>
 
-        {/* Lado Direito: Card de Login */}
-        <div className="flex justify-center md:justify-end">
-          <div className="w-full max-w-[420px] bg-panel rounded-[2rem] p-10 shadow-2xl border border-halli-border">
-            <h2 className="text-3xl font-bold text-white text-center mb-10 tracking-tight">Login</h2>
+        <div className="flex justify-center md:justify-end animate-in zoom-in duration-500">
+          <div className="w-full max-w-[420px] bg-panel/60 backdrop-blur-xl rounded-[2rem] md:rounded-[2.5rem] p-8 md:p-10 shadow-2xl border border-white/5">
+            <div className="mb-8 md:mb-10 text-center">
+              <h2 className="text-3xl font-black text-white tracking-tight">Login</h2>
+              <p className="text-text-muted text-sm mt-2">Acesse sua conta para continuar</p>
+            </div>
             
-            <form onSubmit={handleLogin} className="space-y-8">
-              {/* Input Usuário */}
+            <form onSubmit={handleLogin} className="space-y-5 md:space-y-6">
               <div className="space-y-2">
-                <label className="text-sm font-semibold text-gray-300 ml-1">Login</label>
+                <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">Username</label>
                 <div className="relative group">
-                  <User size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-brand-blue transition-colors" />
+                  <User size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-brand-blue transition-colors" />
                   <input 
                     type="text"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    placeholder="Your login"
-                    className="w-full bg-background/50 border border-halli-border rounded-2xl pl-12 pr-4 py-4 text-white placeholder:text-gray-600 focus:outline-none focus:border-brand-blue transition-all"
+                    placeholder="ex: admin"
+                    className="w-full bg-background/40 border border-white/10 rounded-2xl pl-12 pr-4 py-4 text-white focus:outline-none focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/10 transition-all text-base"
                     required
                   />
                 </div>
               </div>
-
-              {/* Input Senha */}
               <div className="space-y-2">
-                <label className="text-sm font-semibold text-gray-300 ml-1">Password</label>
+                <div className="flex justify-between items-center ml-1">
+                  <label className="text-xs font-bold text-gray-400 uppercase tracking-wider">Senha</label>
+                  <Link 
+                    href="/auth/forgotPassword"
+                    className="text-[10px] text-brand-blue hover:underline uppercase font-bold"
+                  >
+                    Esqueceu?
+                  </Link>
+                </div>
+
                 <div className="relative group">
-                  <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-brand-blue transition-colors" />
+                  <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-brand-blue transition-colors" />
                   <input 
                     type={showPassword ? "text" : "password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="********"
-                    className="w-full bg-background/50 border border-halli-border rounded-2xl pl-12 pr-12 py-4 text-white placeholder:text-gray-600 focus:outline-none focus:border-brand-blue transition-all"
+                    placeholder="••••••••"
+                    className="w-full bg-background/40 border border-white/10 rounded-2xl pl-12 pr-12 py-4 text-white focus:outline-none focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/10 transition-all text-base"
                     required
                   />
                   <button 
                     type="button" 
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-text-muted hover:text-white"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white cursor-pointer transition-colors"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
-                <div className="text-right">
-                  <button type="button" className="text-xs text-text-muted hover:text-white transition-colors">
-                    Esqueceu sua senha?
-                  </button>
-                </div>
               </div>
 
-              {/* Botão Entrar Dinâmico */}
               <button 
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-brand-blue hover:opacity-90 text-white py-4 rounded-2xl font-bold text-lg shadow-[0_0_20px_rgba(0,71,255,0.2)] transition-all active:scale-[0.98] flex items-center justify-center disabled:opacity-50"
+                className="w-full bg-brand-blue hover:bg-blue-600 text-white py-4 rounded-2xl font-bold text-lg shadow-lg shadow-brand-blue/20 transition-all cursor-pointer active:scale-[0.98] flex items-center justify-center disabled:opacity-50"
               >
-                {isLoading ? <Loader2 className="animate-spin" /> : "Entrar"}
+                {isLoading ? <Loader2 className="animate-spin" /> : "Entrar no Sistema"}
               </button>
 
-              {/* Social Login */}
-              <div className="flex justify-center gap-6 pt-4 border-t border-halli-border">
-                <button type="button" className="p-2 hover:bg-white/5 rounded-lg transition-all">
-                  <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" className="w-6 h-6" />
-                </button>
-                <button type="button" className="p-2 hover:bg-white/5 rounded-lg transition-all">
-                  <img src="https://www.svgrepo.com/show/475647/facebook-color.svg" alt="Facebook" className="w-6 h-6" />
-                </button>
+              <div className="md:hidden text-center pt-2">
+                <Link href="/auth/register" className="text-sm text-text-muted">
+                  Não tem conta? <span className="text-brand-blue font-bold">Registre-se</span>
+                </Link>
               </div>
 
               {error && (
-                <div className="flex items-center gap-2 text-red-400 text-xs justify-center animate-bounce">
-                  <AlertCircle size={14} />
+                <div className="flex items-center gap-2 text-red-400 text-sm justify-center bg-red-400/10 py-3 rounded-xl border border-red-400/20 animate-in fade-in zoom-in">
+                  <AlertCircle size={16} />
                   <span>{error}</span>
                 </div>
               )}
             </form>
           </div>
         </div>
-
       </div>
     </div>
   );

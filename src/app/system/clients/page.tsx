@@ -43,36 +43,44 @@ export default function ClientsDashboard() {
         entregaResultado: false
       }
     };
-
     setSelectedClient(newClient);
     setIsModalOpen(true);
   };
 
   return (
-    <div className="space-y-10">
-      <div className="flex justify-between items-end">
-        <div className="space-y-2">
-          <h1 className="text-4xl font-bold text-white">
-            Clientes<span className="text-gray-500 font-medium ml-2">({clients.length})</span>
+    <div className="space-y-6 md:space-y-10">
+      {/* Header Responsivo */}
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+        <div className="space-y-1">
+          <h1 className="text-3xl md:text-4xl font-bold text-white">
+            Clientes<span className="text-gray-500 font-medium ml-2 text-xl">({clients.length})</span>
           </h1>
         </div>
-        <Filters />
+        <div className="flex w-full md:w-auto justify-between items-center gap-4">
+          {/* Botão visível no topo apenas no Mobile */}
+          <div className="md:hidden flex-1">
+             <Btn onClick={handleAddClient} isMobileTop />
+          </div>
+          <Filters />
+        </div>
       </div>
 
-      <div className="flex justify-between items-center">
-        <div className="flex gap-3">
+      {/* Filtros e Busca Responsivos */}
+      <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="flex gap-2 md:gap-3 w-full md:w-auto overflow-x-auto pb-2 md:pb-0">
           <Datainput />
           <Filterinput />
         </div>
-        <div className="relative w-80">
+        <div className="relative w-full md:w-80">
           <Searchbox />
         </div>
       </div>
 
-      <div className="space-y-12">
+      {/* Listagem de Clientes */}
+      <div className="space-y-8 md:space-y-12">
         {sections.map((section) => (
-          <div key={section} className="space-y-6">
-            <h2 className="text-lg font-bold text-white flex items-center gap-3">
+          <div key={section} className="space-y-4 md:space-y-6">
+            <h2 className="text-base md:text-lg font-bold text-white flex items-center gap-3">
               <div className={`w-2 h-2 rounded-full ${
                 section === 'Em Consulta' ? 'bg-brand-yelow' : 
                 section === 'Em Proposta' ? 'bg-brand-blue' : 'bg-brand-green'
@@ -80,7 +88,8 @@ export default function ClientsDashboard() {
               {section}
             </h2>
             
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 xl:grid-cols-6 gap-5">
+            {/* Grid: 2 colunas mobile, expansivo em desktop */}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-3 md:gap-5">
               {clients
                 .filter((c) => c.status === section)
                 .map((client) => (
@@ -91,7 +100,7 @@ export default function ClientsDashboard() {
                   />
                 ))}
             </div>
-            <div className="h-[1px] bg-halli-border w-full mt-8 opacity-50" />
+            <div className="h-[1px] bg-halli-border w-full mt-4 md:mt-8 opacity-50" />
           </div>
         ))}
       </div>
@@ -105,7 +114,8 @@ export default function ClientsDashboard() {
         }} 
       />
 
-      <div className="fixed bottom-10 right-10 z-50">
+      {/* Botão flutuante apenas em Desktop */}
+      <div className="hidden md:block fixed bottom-10 right-10 z-50">
         <Btn onClick={handleAddClient} />
       </div>
     </div>

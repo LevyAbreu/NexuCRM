@@ -3,6 +3,7 @@ export const User = [{
   username: 'Levy Abreu',
   email: 'email@example.com',
   senha: '0000',
+  role: 'Consultor',
 }];
 
 export const StatisticsData = {
@@ -342,49 +343,5 @@ export const clients: ClientData[] = [
     formaPagamento: 'à vista',
     comissaoConsulta: 29.90,
     posVenda: { atualizacaoCadastral: true, cadastroPositivo: true, conexaoBancaria: true, envioCartilha: true, entregaResultado: true }
-  }
-];
-
-export interface Message {
-  id: number;
-  text: string;
-  sender: 'me' | 'client';
-  timestamp: string;
-}
-
-export interface Chat {
-  id: number;
-  name: string;
-  lastMessage: string;
-  time: string;
-  unread?: number;
-  online: boolean;
-  avatar: string;
-  messages: Message[];
-}
-
-export const ChatMock: Chat[] = [
-  {
-    id: 1,
-    name: "João Silva",
-    lastMessage: "Pode me enviar o contrato atualizado?",
-    time: "14:20",
-    unread: 2,
-    online: true,
-    avatar: "https://ui-avatars.com/api/?name=Joao+Silva&background=1D2EC3&color=fff",
-    messages: [
-      { id: 1, text: "Olá, boa tarde!", sender: "client", timestamp: "14:15" },
-      { id: 2, text: "Boa tarde, João! Como posso ajudar?", sender: "me", timestamp: "14:16" },
-      { id: 3, text: "Pode me enviar o contrato atualizado?", sender: "client", timestamp: "14:20" },
-    ]
-  },
-  {
-    id: 2,
-    name: "Maria Oliveira",
-    lastMessage: "Obrigada pela consulta hoje!",
-    time: "Ontem",
-    online: false,
-    avatar: "https://ui-avatars.com/api/?name=Maria+Oliveira&background=10b981&color=fff",
-    messages: []
   }
 ];

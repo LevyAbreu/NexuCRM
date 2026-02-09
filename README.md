@@ -4,7 +4,7 @@
 
 **NexuCRM** é um sistema avançado de **Gestão de Relacionamento com o Cliente (CRM)** e pipeline de vendas especializado em **consultoria financeira e reestruturação de crédito**. Projetado para consultores que buscam alta performance, organização de leads e acompanhamento de metas em tempo real.
 
-**Acesse aqui:** [NexuCRM Online](https://nexu-crm.vercel.app)
+**Acesse aqui:** [NexuCRM](https://nexu-crm.vercel.app)
 
 ---
 
@@ -15,23 +15,6 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=fff&style=for-the-badge)
 ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css&logoColor=fff&style=for-the-badge)
 ![Lucide](https://img.shields.io/badge/Lucide_Icons-F7DF1E?logo=lucide&logoColor=000&style=for-the-badge)
-
----
-
-## Features ✨
-
-O NexuCRM oferece ferramentas robustas para o ciclo de vida completo do cliente:
-
-* **Gestão de Leads/Clientes**: Adição e edição detalhada de dados com validação em tempo real.
-* **Pipeline de Vendas Inteligente**: Acompanhamento dinâmico através dos status:
-    * `Em Consulta`, `Em Proposta`, `Contratado`, `Pós-Venda` e `Finalizado`.
-* **Dashboard de Estatísticas**:
-    * **Performance Individual**: Acompanhamento de metas semanais.
-    * **Performance do Grupo**: Visão coletiva com progresso de consultas e fechamentos.
-    * **Rankings Dinâmicos**: Rankings de contratos e consultas para gamificação da equipe.
-* **Sistema de Mensagens (Chat)**: Comunicação direta integrada com histórico de mensagens e status online.
-* **Resumo Financeiro**: Cálculo automático de comissões (Consulta e Entrada) e valor total recebido.
-* **Design Premium**: Interface moderna com Dark Mode, efeitos de Glassmorphism e totalmente responsiva.
 
 ---
 
@@ -58,77 +41,75 @@ O NexuCRM oferece ferramentas robustas para o ciclo de vida completo do cliente:
   <img src="./docs/img/dashboard.png" width="600" alt="Preview da tela de Clientes do NexuCRM"/>
   <h3>Statistics</h3>
   <img src="./docs/img/statistics.png" width="600" alt="Preview da tela de estatísticas do NexuCRM"/>
+  <h3>Profile</h3>
+  <img src="./docs/img/profile.png" width="600" alt="Preview da tela de perfil do NexuCRM"/>
 </div>
 
 ---
 
-## Estrutura do Projeto
+## 📱 Mobile First & Responsividade
+O projeto foi totalmente otimizado para uma experiência de **aplicativo nativo** no celular, incluindo:
+- **Bottom Navigation Bar:** Navegação por ícones na parte inferior para fácil acesso com o polegar.
+- **Grid Adaptativo:** Listagem de clientes com visualização em 2 colunas no mobile.
+- **Interface Inteligente:** Ocultação automática de headers e sidebars desktop em dispositivos móveis para maximizar a área de foco.
 
-```text
+---
+
+## 🚀 Funcionalidades Principais
+- **Pipeline de Vendas:** Organização de clientes por status (Consulta, Proposta, Contratado).
+- **Dashboard de Estatísticas:** Acompanhamento de metas individuais e coletivas com barras de progresso dinâmicas.
+- **Gamificação:** Rankings de contratos e consultas para estímulo da equipe.
+- **Perfil & Settings:** Gestão de dados pessoais, segurança e preferências do sistema.
+
+---
+
+## 📁 Estrutura de Pastas
+```bash
 src/
-├── app/                          # Rotas e Páginas (Next.js App Router)
-│   ├── system/                   # Grupo de rotas do sistema
-│   │   ├── chat/                 # Rota do Chat
-│   │   │   └── page.tsx          # Página principal do Chat
-│   │   ├── clients/              # Rota de Gestão de Clientes
-│   │   │   └── page.tsx          # Página de listagem/gestão
-│   │   ├── mail/                 # Rota de E-mail
-│   │   │   └── page.tsx          
-│   │   ├── notifications/        # Rota de Notificações
-│   │   │   └── page.tsx          
-│   │   ├── statistcs/            # Rota de Estatísticas e Performance
-│   │   │   └── page.tsx          
-│   │   ├── layout.tsx            # Layout específico do sistema
-│   │   └── page.tsx              # Dashboard principal
-│   ├── favicon.ico               
-│   ├── globals.css               # Estilos globais e Tailwind
-│   ├── layout.tsx                # Layout raiz da aplicação
-│   └── page.tsx                  # Página de entrada/Login
-│
-├── components/                   # Componentes reutilizáveis
-│   ├── chat/                     # Componentes internos do módulo de chat
-│   │   ├── header.tsx            
-│   │   ├── input.tsx             
-│   │   └── list.tsx              
-│   ├── clientModal/              # Componentes internos do Modal de Cliente
-│   │   ├── consult.tsx           # Dados de consulta
-│   │   ├── contract.tsx          # Dados de contrato
-│   │   ├── finance.tsx           # Resumo financeiro
-│   │   ├── functions.tsx         # Campos editáveis e badges
-│   │   ├── header.tsx            # Cabeçalho do modal com ações
-│   │   └── posvenda.tsx          # Checklist de pós-venda
-│   ├── ui/                       # Componentes de interface genéricos
-│   │   ├── header.tsx            
-│   │   └── sidebar.tsx           
-│   ├── btn.tsx                   
-│   ├── clientcard.tsx            # Cartão de exibição do cliente na lista
-│   ├── clientModal.tsx           # Componente principal do Modal
-│   ├── datainput.tsx             
-│   ├── filteriput.tsx            
-│   ├── filters.tsx               # Filtros da listagem
-│   ├── RankingList.tsx           # Lista de ranking de performance
-│   └── searchbox.tsx             # Caixa de busca
-│
-├── hooks/                        # Hooks customizados do React
-├── lib/                          # Configurações de bibliotecas externas
-├── store/                        # Gerenciamento de estado (Ex: Redux/Zustand)
-├── types/                        # Definições de tipos TypeScript globais
-└── utils/                        # Funções auxiliares e dados fictícios
-    └── mockData.ts               # Interfaces e mocks do HealthHubApp
+├── app/
+│   ├── api/
+│   ├── auth/
+│   │   ├── forgotPassword/
+│   │   └── register/
+│   ├── system/
+│   │   ├── clients/
+│   │   ├── statistics/
+│   │   ├── profile/
+│   │   ├── settings/
+│   │   └── layout.tsx
+│   ├── globals.css
+│   │   layout.tsx
+│   └── page.tsx
+├── components/
+│   ├── ui/ 
+│   │   ├── header.tsx
+│   │   └── sidebar.tsx
+│   ├── clientModal/
+│   │   ├── consult.tsx
+│   │   ├── contract.tsx
+│   │   ├── finance.tsx
+│   │   ├── function.tsx
+│   │   ├── header.tsx
+│   │   └── posvenda.tsx
+│   ├── btn.tsx
+│   ├── clientcard.tsx
+│   ├── clientModal.tsx
+│   ├── batainput.tsx
+│   ├── filterinput.tsx
+│   ├── filters.tsx
+│   ├── RankingList.tsx
+│   └── searchbox.tsx
+└── utils/
+    └── mockData.ts
 ```
+## 📝 Status do Projeto
 
-
----
-
-## Status do Projeto
-
-**Em desenvolvimento** 🚀 – As funcionalidades de CRM, Estatísticas e Chat já estão operacionais com dados simulados. Os próximos passos incluem a integração com Firebase para autenticação e banco de dados em tempo real.
+**Em desenvolvimento** 🚀 – Interface 100% responsiva concluída. Próximos passos: Integração com Firebase Auth e Realtime Database para persistência de dados.
 
 ---
 
-## Autor
+## 👨‍💻 Autor
 
 Desenvolvido por **[Levy Abreu](https://github.com/LevyAbreu)**
-
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=1D2EC3&height=120&section=footer"/>
