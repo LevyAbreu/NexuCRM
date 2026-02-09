@@ -4,7 +4,7 @@
 
 **NexuCRM** é um sistema avançado de **Gestão de Relacionamento com o Cliente (CRM)** e pipeline de vendas especializado em **consultoria financeira e reestruturação de crédito**. Projetado para consultores que buscam alta performance, organização de leads e acompanhamento de metas em tempo real.
 
-**Acesse aqui:** [NexuCRM Online](https://health-hub-app.vercel.app/)
+**Acesse aqui:** [NexuCRM Online](https://nexu-crm.vercel.app)
 
 ---
 
