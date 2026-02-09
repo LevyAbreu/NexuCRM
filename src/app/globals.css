@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  /* Cores Principais do Layout */
+  --color-background: #0f171e;       /* Fundo mais escuro da página */
+  --color-panel: #16202a;           /* Fundo da Sidebar e Topbar */
+  --color-card-bg: #1a252f;         /* Fundo dos cards de cliente */
+  
+  /* Cores de Marca e Estados */
+  --color-brand-blue: #0047ff;      /* Azul do botão 'Add Client' */
+  --color-brand-yellow: #d4cf11;    /* Amarelo 'Em Consulta' */
+  --color-brand-status-blue: #2d44ff; /* Azul 'Em Proposta' */
+  --color-brand-green: #00c853;     /* Verde 'Contratado' */
+  
+  /* Bordas e Textos */
+  --color-halli-border: rgba(255, 255, 255, 0.05);
+  --color-text-muted: #6b7280;
+  --color-foreground: #ffffff;
+}
+
+:root {
+  --background: #0f171e;
+  --foreground: #ffffff;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', sans-serif; /* Recomendado para este estilo de UI */
+}
+
+/* Scrollbar personalizada para combinar com o tema Dark */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f171e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2935;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #262f3c;
+}
